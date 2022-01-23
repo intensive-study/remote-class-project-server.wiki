@@ -14,7 +14,58 @@
 |  POST  | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보(username, password, nickname, activated) 수정|
 |  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
 
-## 1-2. Quiz Service
+## 1-2. Lecture Service
+
+| 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
+| :----: | :------------------------------------- | :-------: | :------------------------------------------ |
+|  GET   | `/admin/category`                      |   json    | [admin]전체 카테고리 조회                   |
+|  POST  | `/admin/category`                      |   json    | [admin]카테고리 추가                        |
+|  PUT   | `/admin/category`                      |   json    | [admin]카테고리명 수정                      |
+| DELETE | `/admin/category/<categoryNum>`        |   json    | [admin]categoryNum에 해당되는 카테고리 삭제 |
+|  GET   | `/quiz/`                               |   json    | 문제 전체 조회                              |
+|  GET   | `/quiz/category`                       |   json    | 전체 카테고리 조회                          |
+|  GET   | `/quiz/category/<categoryNum>`         |   json    | 카테고리 별 문제 조회                       |
+|  GET   | `/quiz/<quizNum>`                      |   json    | 개별 문제 조회                              |
+|  POST  | `/quiz`                                |   json    | 문제 생성                                   |
+|  PUT   | `/quiz`                                |   json    | 문제 내용 수정                              |
+| DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
+|  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
+
+## 1-3. Review Service
+
+| 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
+| :----: | :------------------------------------- | :-------: | :------------------------------------------ |
+|  GET   | `/admin/category`                      |   json    | [admin]전체 카테고리 조회                   |
+|  POST  | `/admin/category`                      |   json    | [admin]카테고리 추가                        |
+|  PUT   | `/admin/category`                      |   json    | [admin]카테고리명 수정                      |
+| DELETE | `/admin/category/<categoryNum>`        |   json    | [admin]categoryNum에 해당되는 카테고리 삭제 |
+|  GET   | `/quiz/`                               |   json    | 문제 전체 조회                              |
+|  GET   | `/quiz/category`                       |   json    | 전체 카테고리 조회                          |
+|  GET   | `/quiz/category/<categoryNum>`         |   json    | 카테고리 별 문제 조회                       |
+|  GET   | `/quiz/<quizNum>`                      |   json    | 개별 문제 조회                              |
+|  POST  | `/quiz`                                |   json    | 문제 생성                                   |
+|  PUT   | `/quiz`                                |   json    | 문제 내용 수정                              |
+| DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
+|  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
+
+## 1-4. Payment Service
+
+| 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
+| :----: | :------------------------------------- | :-------: | :------------------------------------------ |
+|  GET   | `/admin/category`                      |   json    | [admin]전체 카테고리 조회                   |
+|  POST  | `/admin/category`                      |   json    | [admin]카테고리 추가                        |
+|  PUT   | `/admin/category`                      |   json    | [admin]카테고리명 수정                      |
+| DELETE | `/admin/category/<categoryNum>`        |   json    | [admin]categoryNum에 해당되는 카테고리 삭제 |
+|  GET   | `/quiz/`                               |   json    | 문제 전체 조회                              |
+|  GET   | `/quiz/category`                       |   json    | 전체 카테고리 조회                          |
+|  GET   | `/quiz/category/<categoryNum>`         |   json    | 카테고리 별 문제 조회                       |
+|  GET   | `/quiz/<quizNum>`                      |   json    | 개별 문제 조회                              |
+|  POST  | `/quiz`                                |   json    | 문제 생성                                   |
+|  PUT   | `/quiz`                                |   json    | 문제 내용 수정                              |
+| DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
+|  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
+
+## 1-5. Point Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
