@@ -18,20 +18,24 @@
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
-|  GET   | `/admin/category`                      |   json    | [admin]전체 카테고리 조회                   |
-|  POST  | `/admin/category`                      |   json    | [admin]카테고리 추가                        |
-|  PUT   | `/admin/category`                      |   json    | [admin]카테고리명 수정                      |
-| DELETE | `/admin/category/<categoryNum>`        |   json    | [admin]categoryNum에 해당되는 카테고리 삭제 |
-|  GET   | `/quiz/`                               |   json    | 문제 전체 조회                              |
-|  GET   | `/quiz/category`                       |   json    | 전체 카테고리 조회                          |
-|  GET   | `/quiz/category/<categoryNum>`         |   json    | 카테고리 별 문제 조회                       |
-|  GET   | `/quiz/<quizNum>`                      |   json    | 개별 문제 조회                              |
-|  POST  | `/quiz`                                |   json    | 문제 생성                                   |
-|  PUT   | `/quiz`                                |   json    | 문제 내용 수정                              |
-| DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
-|  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
+|  GET   | `/lecture/<lectureId>`                 |   json    | 개별 강의 조회                              |
+|  POST  | `/lecture`                             |   json    | 강의 생성                                   |
+|  PUT   | `/lecture`                             |   json    | 강의 수정                              |
+| DELETE | `/lecture/<lectureId>`                 |   json    | lectureId에 해당하는 강의 삭제                |
+|  GET  | `/lecture/list`                  |   json    | 강의 전체 목록 조회                            |
+|  GET   | `/lecture/list/<categoryId>`         |   json    | 카테고리 별 강의 조회                       |
 
-## 1-3. Review Service
+
+## 1-3. Student Service
+
+| 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
+| :----: | :------------------------------------- | :-------: | :------------------------------------------ |
+|  POST  | `/student`                             |   json    | 수강 신청                                   |
+|  GET  | `/student/list`                  |   json    | 회원이 수강하는 강의 목록 조회                            |
+|  GET   | `/student/<lectureId>/list`         |   json    | 강의를 수강하는 학생들 목록 조회                       |
+
+
+## 1-4. Review Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
@@ -48,7 +52,7 @@
 | DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
 |  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
 
-## 1-4. Payment Service
+## 1-5. Payment Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
@@ -65,7 +69,7 @@
 | DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
 |  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
 
-## 1-5. Point Service
+## 1-6. Point Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
