@@ -2,31 +2,19 @@
 
 ## 1-1. Auth Service
 
-| 메서드 | 요청 URL                       | 출력 포맷 | 설명                                             |
-| :----: | :----------------------------- | :-------: | :----------------------------------------------- |
-|  GET   | `/admin/users`                 |   json    | [admin]가입한 전체 회원의 모든 정보 호출         |
-|  GET   | `/admin/users/<username>`      |   json    | [admin]username에 해당하는 회원 정보 조회        |
-|  PUT   | `/admin/activate/<username>`   |   json    | [admin]pathvariable로 전달된 유저 활성화         |
-|  PUT   | `/admin/deactivate/<username>` |   json    | [admin]pathvariable로 전달된 유저 비활성화       |
-|  POST  | `/signup`                      |   json    | username, password, nickname을 활용하여 회원가입 |
-|  POST  | `/login`                       |   json    | username, password, nickname을 활용하여 로그인 |
-|  GET   | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보 조회                  |
-|  POST  | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보(username, password, nickname, activated) 수정|
-|  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
+| 메서드 | 요청 URL                       | RequestBody | ResponseBody | 역할                                             | 토큰 |
+| :----: | :----------------------------- | :-------: | :-------: | :-----------------------------------------------: |:------:|
+|  POST  | `/signup`                      |   email, name, password (All string)    | userId(string), name(string), userRole(enum)   | 회원가입   | X |
+|  POST  | `/login`                       |   email, password (All string)   | grantType, accessToken, refreshToken, accessTokenExpireDate (All string)    |로그인                                          | X |
+|  POST  | `/reissue                  `   |  accessToken, refreshToken (All string)   |  grantType, accessToken, refreshToken, accessTokenExpireDate (All string)  |토큰 재발급                                     | O |
 
-## 1-2. Admin Service
 
-| 메서드 | 요청 URL                       | 출력 포맷 | 설명                                             |
-| :----: | :----------------------------- | :-------: | :----------------------------------------------- |
-|  GET   | `/admin/users`                 |   json    | [admin]가입한 전체 회원의 모든 정보 호출         |
-|  GET   | `/admin/users/<username>`      |   json    | [admin]username에 해당하는 회원 정보 조회        |
-|  PUT   | `/admin/activate/<username>`   |   json    | [admin]pathvariable로 전달된 유저 활성화         |
-|  PUT   | `/admin/deactivate/<username>` |   json    | [admin]pathvariable로 전달된 유저 비활성화       |
-|  POST  | `/signup`                      |   json    | username, password, nickname을 활용하여 회원가입 |
-|  POST  | `/login`                       |   json    | username, password, nickname을 활용하여 로그인 |
-|  GET   | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보 조회                  |
-|  POST  | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보(username, password, nickname, activated) 수정|
-|  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
+## 1-2. Admin Service (수정 예정입니다.)
+
+| 메서드 | 요청 URL                       | RequestBody | ResponseBody | 역할                                             | 토큰 |
+| :----: | :----------------------------- | :-------: | :-------: | :-----------------------------------------------: |:------:|
+|  POST  | `/admin`                      |   -   | userId, name, userRole   | [admin]가입한 전체 회원의 모든 정보 호출   | O |
+|  POST  | `/admin/<userId>`                       |   email, password    | grantType, accessToken, refreshToken, accessTokenExpireDate    |[admin]해당 아이디에 해당하는 회원 정보 조회                                          | O |
 
 ## 1-3. User Service
 
