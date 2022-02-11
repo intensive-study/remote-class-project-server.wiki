@@ -1,6 +1,6 @@
 # 1. API 기본정보
 
-## 1-1. User Service
+## 1-1. Auth Service
 
 | 메서드 | 요청 URL                       | 출력 포맷 | 설명                                             |
 | :----: | :----------------------------- | :-------: | :----------------------------------------------- |
@@ -14,7 +14,36 @@
 |  POST  | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보(username, password, nickname, activated) 수정|
 |  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
 
-## 1-2. Lecture Service
+## 1-2. Admin Service
+
+| 메서드 | 요청 URL                       | 출력 포맷 | 설명                                             |
+| :----: | :----------------------------- | :-------: | :----------------------------------------------- |
+|  GET   | `/admin/users`                 |   json    | [admin]가입한 전체 회원의 모든 정보 호출         |
+|  GET   | `/admin/users/<username>`      |   json    | [admin]username에 해당하는 회원 정보 조회        |
+|  PUT   | `/admin/activate/<username>`   |   json    | [admin]pathvariable로 전달된 유저 활성화         |
+|  PUT   | `/admin/deactivate/<username>` |   json    | [admin]pathvariable로 전달된 유저 비활성화       |
+|  POST  | `/signup`                      |   json    | username, password, nickname을 활용하여 회원가입 |
+|  POST  | `/login`                       |   json    | username, password, nickname을 활용하여 로그인 |
+|  GET   | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보 조회                  |
+|  POST  | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보(username, password, nickname, activated) 수정|
+|  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
+
+## 1-3. User Service
+
+| 메서드 | 요청 URL                       | 출력 포맷 | 설명                                             |
+| :----: | :----------------------------- | :-------: | :----------------------------------------------- |
+|  GET   | `/admin/users`                 |   json    | [admin]가입한 전체 회원의 모든 정보 호출         |
+|  GET   | `/admin/users/<username>`      |   json    | [admin]username에 해당하는 회원 정보 조회        |
+|  PUT   | `/admin/activate/<username>`   |   json    | [admin]pathvariable로 전달된 유저 활성화         |
+|  PUT   | `/admin/deactivate/<username>` |   json    | [admin]pathvariable로 전달된 유저 비활성화       |
+|  POST  | `/signup`                      |   json    | username, password, nickname을 활용하여 회원가입 |
+|  POST  | `/login`                       |   json    | username, password, nickname을 활용하여 로그인 |
+|  GET   | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보 조회                  |
+|  POST  | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보(username, password, nickname, activated) 수정|
+|  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
+
+
+## 1-4. Lecture Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
@@ -26,7 +55,7 @@
 |  GET   | `/lecture/list/<categoryId>`         |   json    | 카테고리 별 강의 조회                       |
 
 
-## 1-3. Student Service
+## 1-5. Student Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
@@ -35,7 +64,7 @@
 |  GET   | `/student/<lectureId>/list`         |   json    | 강의를 수강하는 학생들 목록 조회                       |
 
 
-## 1-4. Review Service
+## 1-6. Review Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
@@ -52,7 +81,7 @@
 | DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
 |  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
 
-## 1-5. Payment Service
+## 1-7. Payment Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
@@ -69,7 +98,7 @@
 | DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
 |  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
 
-## 1-6. Point Service
+## 1-8. Point Service
 
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
