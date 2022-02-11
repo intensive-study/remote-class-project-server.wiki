@@ -1,6 +1,6 @@
 # 1. API 기본정보
 
-## 1-1. Auth Service
+## 1-1. Auth Service (회원 탈퇴만 추가하면 될 것 같아요)
 
 | 메서드 | 요청 URL                       | RequestBody | ResponseBody | 역할                                             | 토큰 |
 | :----: | :----------------------------- | :-------: | :-------: | :-----------------------------------------------: |:------:|
@@ -9,12 +9,12 @@
 |  POST  | `/reissue                  `   |  accessToken, refreshToken (All string)   |  grantType, accessToken, refreshToken, accessTokenExpireDate (All string)  |토큰 재발급                                     | O |
 
 
-## 1-2. Admin Service (수정 예정입니다.)
+## 1-2. Admin Service (URL 수정 예정입니다.)
 
 | 메서드 | 요청 URL                       | RequestBody | ResponseBody | 역할                                             | 토큰 |
 | :----: | :----------------------------- | :-------: | :-------: | :-----------------------------------------------: |:------:|
-|  POST  | `/admin`                      |   -   | userId, name, userRole   | [admin]가입한 전체 회원의 모든 정보 호출   | O |
-|  POST  | `/admin/<userId>`                       |   email, password    | grantType, accessToken, refreshToken, accessTokenExpireDate    |[admin]해당 아이디에 해당하는 회원 정보 조회                                          | O |
+|  GET  | `/admin`                      |   -   | userId, name, userRole   | [admin]가입한 전체 회원의 모든 정보 호출   | O |
+|  GET  | `/admin/<userId>`                       |   -    | grantType, accessToken, refreshToken, accessTokenExpireDate    |[admin]해당 아이디에 해당하는 회원 정보 조회                                          | O |
 
 ## 1-3. User Service
 
